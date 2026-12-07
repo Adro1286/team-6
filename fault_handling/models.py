@@ -43,7 +43,7 @@ class FaultStatus(str, Enum):
 class Fault:
     #unique id for logging
     fault_id: str = field(default_factory=lambda: str(uuid4()))
-    fault_code: str = ""
+    fault_code: str = FaultCode = FaultCode.UNKNOWN_FAULT
     severity: Severity = Severity.WARNING
     fault_source: FaultSource = FaultSource.PROCESSING
     #description
@@ -73,5 +73,6 @@ class Fault:
     retry_status: RetryStatus = RetryStatus.NOT_REQUIRED
     #response
     recommended_action: str = "LOG"
+    status: FaultStatus = FaultStatus.ACTIVE
     #extra info
     context: dict[str, Any] = field(default_factory=dict)
