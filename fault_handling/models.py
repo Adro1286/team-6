@@ -1,3 +1,4 @@
+from .codes import FaultCode
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from enum import Enum
@@ -43,7 +44,7 @@ class FaultStatus(str, Enum):
 class Fault:
     #unique id for logging
     fault_id: str = field(default_factory=lambda: str(uuid4()))
-    fault_code: str = FaultCode = FaultCode.UNKNOWN_FAULT
+    fault_code: FaultCode = FaultCode.UNKNOWN_FAULT
     severity: Severity = Severity.WARNING
     fault_source: FaultSource = FaultSource.PROCESSING
     #description
