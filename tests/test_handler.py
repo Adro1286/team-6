@@ -12,6 +12,7 @@ def test_team1_complete_pipeline():
         "error_code": ["Invalid flow reading"],
         "timestamp": "2026-12-09T12:00:00+00:00"
     }
+
     faults = handle_input(data, "TEAM1")
 
     assert len(faults) == 1
@@ -54,21 +55,20 @@ def test_team3_multiple_faults():
 def test_team2_complete_pipeline():
     data = {
         "station_id": 1,
-        "sensor_id": 001,
+        "sensor_id": 123,
         "sensor_status": "fault",
         "sensor_type": "Probe"
     }
-
     faults = handle_input(data, "TEAM2")
 
     assert len(faults) == 1
     assert isinstance(faults[0], Fault)
-    assert faults[0].device_id == "001"
+    assert faults[0].device_id == "123"
     assert faults[0].fault_code == FaultCode.UNKNOWN_FAULT
 
 def test_team4_transmission_failure():
     data = {
-        "request_id": "REQ001",
+        "request_id": "REQ123",
         "station_id": 1,
         "event_id": 100
     }
@@ -82,7 +82,7 @@ def test_team4_transmission_failure():
 
     assert len(faults) == 1
     assert isinstance(faults[0], Fault)
-    assert faults[0].request_id == "REQ001"
+    assert faults[0].request_id == "REQ123"
     assert faults[0].fault_code == FaultCode.UNKNOWN_FAULT
     assert faults[0].message == "Server error"
 
@@ -122,9 +122,7 @@ def test_team3_empty_fault_list():
         "event_id": 100,
         "faults": []
     }
-
     faults = handle_input(data, "TEAM3")
-
     assert faults == []
 
 def test_invalid_input():
