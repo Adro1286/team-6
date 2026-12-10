@@ -91,7 +91,7 @@ def _get_team2_readings(data: Mapping[str, Any]) -> list[Mapping[str, Any]]:
           **data,
           **wrapped
         }
-      return [reading]
+        return [reading]
 
     #individual sensor
     if "sensor_id" in data and "sensor_status" in data:
@@ -251,8 +251,8 @@ def adapt_team4(
         failed = (
             error is not None
             or (
-                http_status is not None
-                and int(http_status) >= 400
+                status_code is not None
+                and status_code >= 400
             )
         )
         if failed:
