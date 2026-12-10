@@ -1,1 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PDispose Fault",
+  "description": "Standardized fault object for fault classification and handling",
+  "type": "object",
+  "additionalProperties": false,
 
+  "required": [
+    "fault_id",
+    "fault_code",
+    "severity",
+    "fault_source",
+    "message",
+    "timestamp",
+    "station_id",
+    "device_id",
+    "component_type",
+    "sensor_type",
+    "cycle_id",
+    "event_id",
+    "record_id",
+    "request_id",
+    "stage",
+    "current_state",
+    "error_code",
+    "retryable",
+    "retry_count",
+    "max_retries",
+    "retry_status",
+    "recommended_action",
+    "status",
+    "context"
+  ],
+
+  "properties": {
+    "fault_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the fault."
+    },
+
+    "fault_code": {
+      "type": "string",
+      "enum": [
+        "FLOW_SENSOR_INVALID",
+        "RFID_READ_FAILED",
+        "PROBE_POSITION_TIMEOUT",
+        "TANK_LEVEL_HIGH",
+        "CLOUD_CONNECTION_LOST",
+        "EVENT_UPLOAD_FAILED",
+        "UNKNOWN_FAULT"
+      ]
+    },
+
+    "severity": {
+      "type": "string",
+      "enum": [
+        "INFO",
+        "WARNING",
+        "FAULT",
+        "CRITICAL"
+      ]
+    },
+
+    "fault_source": {
+      "type": "string",
+      "enum": [
+        "SENSOR",
+        "EQUIPMENT",
+        "PROCESSING",
+        "API",
+        "COMMUNICATION",
+        "DATA",
+        "CLOUD"
+      ]
+    },
+
+    "message": {
+      "type": "string",
+      "description": "Description of the fault."
+    },
+
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date and time when the fault was created."
+    },
+
+    "station_id": {
+      "type": ["string", "null"]
+    },
+
+    "device_id": {
+      "type": ["string", "null"]
+    },
+
+    "component_type": {
+      "type": ["string", "null"]
+    },
+
+    "sensor_type": {
+      "type": ["string", "null"]
+    },
+
+    "cycle_id": {
+      "type": ["string", "null"]
+    },
+
+    "event_id": {
+      "type": ["string", "null"]
+    },
+
+    "record_id": {
+      "type": ["string", "null"]
+    },
+
+    "request_id": {
+      "type": ["string", "null"]
+    },
+
+    "stage": {
+      "type": ["string", "null"]
+    },
+
+    "current_state": {
+      "type": ["string", "null"]
+    },
+
+    "error_code": {
+      "type": ["string", "null"]
+    },
+
+    "retryable": {
+      "type": "boolean",
+      "default": false
+    },
+
+    "retry_count": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+
+    "max_retries": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
+
+    "retry_status": {
+      "type": "string",
+      "enum": [
+        "NOT_REQUIRED",
+        "PENDING",
+        "RETRYING",
+        "SUCCEEDED",
+        "EXHAUSTED",
+        "NOT_PERMITTED"
+      ]
+    },
+
+    "recommended_action": {
+      "type": "string",
+      "default": "LOG",
+      "description": "Recommended action for handling the fault."
+    },
+
+    "status": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "ACKNOWLEDGED",
+        "RESOLVED",
+        "CLOSED",
+        "ESCALATED"
+      ],
+      "default": "ACTIVE"
+    },
+
+    "context": {
+      "type": "object",
+      "description": "Additional input and diagnostic information.",
+      "additionalProperties": true
+    }
+  }
+}
