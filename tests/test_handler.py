@@ -54,7 +54,7 @@ def test_team3_multiple_faults():
 def test_team2_complete_pipeline():
     data = {
         "station_id": 1,
-        "sensor_id": 123,
+        "sensor_id": 001,
         "sensor_status": "fault",
         "sensor_type": "Probe"
     }
@@ -82,7 +82,7 @@ def test_team4_transmission_failure():
 
     assert len(faults) == 1
     assert isinstance(faults[0], Fault)
-    assert faults[0].request_id == "REQ123"
+    assert faults[0].request_id == "REQ001"
     assert faults[0].fault_code == FaultCode.UNKNOWN_FAULT
     assert faults[0].message == "Server error"
 
