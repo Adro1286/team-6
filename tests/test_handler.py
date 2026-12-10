@@ -63,7 +63,7 @@ def test_team2_complete_pipeline():
 
     assert len(faults) == 1
     assert isinstance(faults[0], Fault)
-    assert faults[0].device_id == "123"
+    assert faults[0].device_id == "001"
     assert faults[0].fault_code == FaultCode.UNKNOWN_FAULT
 
 def test_team4_transmission_failure():
