@@ -84,3 +84,4 @@ def get_fault_definition(fault_code: FaultCode) -> FaultDefinition:
         FAULT_REGISTRY[FaultCode.UNKNOWN_FAULT]
     )
 
+#test
